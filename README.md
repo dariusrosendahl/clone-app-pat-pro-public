@@ -60,16 +60,26 @@ The result is a working, running app that matches the original pixel for pixel �
 
 | Path | What it is |
 |------|------------|
-| `SKILL.md` | The in-conversation playbook — the live Claude reads this and orchestrates Task sub-agents + the Chrome extension. |
-| `scripts/assert-styles.mjs` | The gate — compares the clone's computed styles (read via the Chrome extension) to the design tokens. |
-| `scripts/partition_bugs.py` | Splits fixes across agents so they don't collide. |
-| `references/01-recon.md` … `07-polish.md` | The detailed instructions each stage agent follows. |
-| `references/00-contract.md` | The **internal spec** every agent obeys — exact file locations, the pass/fail gate numbers, and the rules each agent must follow. You don't need to read it to *use* the skill; read it if you want to understand or change the internals. |
+| `clone-app-pat-pro/` | The skill itself — a self-contained folder (`SKILL.md` + `references/` + `scripts/`) that installers copy wholesale. |
+| `clone-app-pat-pro/SKILL.md` | The in-conversation playbook — the live Claude reads this and orchestrates Task sub-agents + the Chrome extension. |
+| `clone-app-pat-pro/scripts/assert-styles.mjs` | The gate — compares the clone's computed styles (read via the Chrome extension) to the design tokens. |
+| `clone-app-pat-pro/scripts/partition_bugs.py` | Splits fixes across agents so they don't collide. |
+| `clone-app-pat-pro/references/01-recon.md` … `07-polish.md` | The detailed instructions each stage agent follows. |
+| `clone-app-pat-pro/references/00-contract.md` | The **internal spec** every agent obeys — exact file locations, the pass/fail gate numbers, and the rules each agent must follow. You don't need to read it to *use* the skill; read it if you want to understand or change the internals. |
 
 ---
 
 ## Install
-Copy this repo's contents into your project's skill directory:
+With the [Skills CLI](https://skills.sh/) (recommended — installs the whole `clone-app-pat-pro/` folder):
+```bash
+# global (available in every project)
+npx skills add dariusrosendahl/clone-app-pat-pro-public -g -y
+
+# or project-local
+npx skills add dariusrosendahl/clone-app-pat-pro-public
+```
+
+Or copy it into your project's skill directory manually:
 ```bash
 mkdir -p .claude/skills/clone-app-pat-pro
 cp -r clone-app-pat-pro/{SKILL.md,references,scripts} .claude/skills/clone-app-pat-pro/
